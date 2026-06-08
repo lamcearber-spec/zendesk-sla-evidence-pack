@@ -1,0 +1,14 @@
+{
+  "app": {
+    "name": "SLA Evidence Pack",
+    "short_description": "Customer-ready SLA attainment and breach evidence reports.",
+    "long_description": "SLA Evidence Pack helps B2B support teams turn Zendesk SLA data into customer-ready monthly proof. The app reads SLA policies, Ticket Metric Events, ticket metadata, and organization metadata to generate per-customer attainment percentages, an explainable metric table, a dated breach appendix, and CSV or printable report exports. It is intentionally read-only: it does not create, update, delete, or modify Zendesk tickets, policies, organizations, users, comments, automations, or triggers. The app is built for support operations teams, CSMs, and managers who need to provide contract/QBR evidence without manually assembling spreadsheets from Explore.",
+    "installation_instructions": "Install the app, open SLA Evidence Pack from the Zendesk Support navigation bar, and select the customer organization and contract period to review. The app runs in fixture mode for review until a Zendesk API connection is configured. For production use, connect a read-only Zendesk API token or OAuth token so the app can read SLA policies, Ticket Metric Events, ticket metadata, and organization metadata. No write scopes or write endpoints are required.",
+    "parameters": {
+      "dashboard_url": {
+        "label": "Hosted dashboard URL",
+        "helpText": "The HTTPS URL for the hosted SLA Evidence Pack dashboard. Default: https://zendesk-sla-evidence-pack.vercel.app"
+      }
+    }
+  }
+}
