@@ -1,0 +1,24 @@
+{
+  "name": "SLA Evidence Pack",
+  "author": {
+    "name": "Radom UG",
+    "email": "support@konverter-pro.de"
+  },
+  "defaultLocale": "en",
+  "private": false,
+  "frameworkVersion": "2.0",
+  "location": {
+    "support": {
+      "nav_bar": "assets/iframe.html"
+    }
+  },
+  "parameters": [
+    {
+      "name": "dashboard_url",
+      "type": "text",
+      "required": true,
+      "default": "https://zendesk-sla-evidence-pack.vercel.app"
+    }
+  ],
+  "domainWhitelist": ["zendesk-sla-evidence-pack.vercel.app"]
+}

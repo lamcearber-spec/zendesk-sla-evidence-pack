@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SLA Evidence Pack</title>
+    <script src="https://static.zdassets.com/zendesk_app_framework_sdk/2.0/zaf_sdk.min.js"></script>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      iframe {
+        border: 0;
+        height: 100%;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="dashboard" title="SLA Evidence Pack"></iframe>
+    <script>
+      var client = ZAFClient.init();
+      client.invoke("resize", { width: "100%", height: "760px" });
+      client.metadata().then(function (metadata) {
+        var configuredUrl = metadata.settings && metadata.settings.dashboard_url;
+        var dashboard = document.getElementById("dashboard");
+        dashboard.src = configuredUrl || "https://zendesk-sla-evidence-pack.vercel.app";
+      });
+    </script>
+  </body>
+</html>
