@@ -18,6 +18,8 @@ SLA Evidence Pack helps B2B support teams turn Zendesk SLA data into customer-re
 
 The app is intentionally read-only. It does not create, update, delete, or modify tickets, policies, organizations, users, comments, or automations. It does not read ticket comment bodies. The value is the opinionated evidence layer: breach timestamps, applied targets, fulfillment minutes, and organization joins packaged into a report a CSM or support operations analyst can send to a customer.
 
+Live API access is performed server-side with the app's Zendesk Global OAuth client. Customers are not asked to paste Zendesk API tokens, local OAuth tokens, passwords, or credentials into the app.
+
 ## Keywords
 
 SLA report, SLA evidence, breach report, SLA attainment, customer SLA, per-customer report, Zendesk Explore, Ticket Metric Events, support operations, QBR
@@ -33,9 +35,15 @@ Verified against current Zendesk developer documentation:
 
 No write endpoints are implemented or requested.
 
+Implementation details for review:
+
+- Ticket Metric Events follow Zendesk `next_page` pagination with a 50-page safety cap.
+- Ticket and organization joins are chunked into `show_many` calls of at most 100 IDs.
+- HTTP 429 responses retry with exponential backoff and respect `Retry-After`.
+
 ## Reviewer Notes
 
-The hosted dashboard renders fixture mode before Zendesk credentials are configured, so reviewers can inspect the report immediately. The Zendesk Support app shell embeds the hosted dashboard from the nav bar. Live mode is activated only when a Zendesk account token is configured.
+The hosted dashboard renders fixture mode before Zendesk Global OAuth is configured, so reviewers can inspect the report immediately. The Zendesk Support app shell embeds the hosted dashboard from the nav bar. Live mode is activated only when the server-side Global OAuth configuration is present.
 
 The report methodology is visible in the app and in the printable report so customers can reconcile the numbers back to Zendesk Explore:
 

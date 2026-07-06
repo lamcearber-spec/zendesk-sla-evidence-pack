@@ -23,11 +23,7 @@
     <script>
       var client = ZAFClient.init();
       client.invoke("resize", { width: "100%", height: "760px" });
-      client.metadata().then(function (metadata) {
-        var configuredUrl = metadata.settings && metadata.settings.dashboard_url;
-        var dashboard = document.getElementById("dashboard");
-        dashboard.src = configuredUrl || "https://zendesk-sla-evidence-pack.vercel.app";
-      });
+      document.getElementById("dashboard").src = "https://zendesk-sla-evidence-pack.vercel.app";
     </script>
   </body>
 </html>

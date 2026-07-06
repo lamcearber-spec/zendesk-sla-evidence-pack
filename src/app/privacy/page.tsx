@@ -12,6 +12,11 @@ export default function PrivacyPage() {
         metric-event evidence needed for stable month-close reporting.
       </p>
       <p>
+        Live Zendesk API access is performed server-side through the app&apos;s Zendesk Global OAuth client.
+        Customers are not asked to paste Zendesk API tokens, local OAuth tokens, passwords, or credentials
+        into the app.
+      </p>
+      <p>
         Support contact: <a href="mailto:support@konverter-pro.de">support@konverter-pro.de</a>
       </p>
     </main>

@@ -9,7 +9,7 @@ pnpm install
 pnpm dev
 ```
 
-Without Zendesk credentials the app runs in reviewer-safe fixture mode. To test against a Zendesk sandbox, set `ZENDESK_SUBDOMAIN`, `ZENDESK_EMAIL`, and `ZENDESK_API_TOKEN`, or use `ZENDESK_OAUTH_TOKEN`.
+Without Zendesk Global OAuth configuration the app runs in reviewer-safe fixture mode. Live mode uses a server-side Zendesk Global OAuth token only; customers are not asked to paste Zendesk API tokens, local OAuth tokens, passwords, or credentials into the app.
 
 ## Verification
 
@@ -26,4 +26,4 @@ pnpm build
 - `GET /api/v2/tickets/show_many?ids=...`
 - `GET /api/v2/organizations/show_many?ids=...`
 
-No write endpoints are implemented.
+Ticket Metric Events follow `next_page` pagination with a 50-page safety cap. `show_many` calls are chunked at Zendesk's 100-id limit. HTTP 429 responses retry with exponential backoff and `Retry-After` support. No write endpoints are implemented.

@@ -3,7 +3,7 @@
   "author": {
     "name": "Radom UG",
     "email": "support@konverter-pro.de",
-    "url": "https://zendesk-sla-evidence-pack.vercel.app"
+    "url": "https://zendesk-sla-evidence-pack.vercel.app/support"
   },
   "defaultLocale": "en",
   "private": false,
@@ -13,14 +13,5 @@
     "support": {
       "nav_bar": "assets/iframe.html"
     }
-  },
-  "parameters": [
-    {
-      "name": "dashboard_url",
-      "type": "text",
-      "required": true,
-      "default": "https://zendesk-sla-evidence-pack.vercel.app"
-    }
-  ],
-  "domainWhitelist": ["zendesk-sla-evidence-pack.vercel.app", "static.zdassets.com"]
+  }
 }
